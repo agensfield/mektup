@@ -98,8 +98,8 @@ The lockfile pins `fast-uri` 3.1.9, the patched 3.x release for four URI
 parsing/normalization advisories. It is a transitive Ajv build-tool dependency,
 not part of the Go executable. See the [upstream security release](https://github.com/fastify/fast-uri/releases/tag/v3.1.9).
 
-Ajv CLI's `glob` dependency is scoped to 14.0.3, which selects patched
-`minimatch` 11.0.3 rather than the old advisory-reported chain. Ajv CLI uses
+Ajv CLI's `glob` dependency is scoped to 14.0.6, with `minimatch`
+pinned to 11.0.10 inside that dependency. Both pins are build-tool only. Ajv CLI uses
 only the retained CommonJS `hasMagic` and `sync` exports. Full contract fixtures
 and quoted-glob positive/negative CLI smoke checks pass with this override.
 The locked validator graph requires Node 20 or 22+; some transitive packages
@@ -117,13 +117,13 @@ running the offline contract fixtures.
 
 Vulnerability scanning is intentionally separate from archive generation. CI
 and the local Make target use `golang.org/x/vuln` `v1.7.0`, the latest pinned
-scanner release. Mektup requires patched Go 1.26.11 or Go 1.27.4 and later
+scanner release. Mektup requires patched Go 1.26.12 or Go 1.27.5 and later
 patched releases. These versions include the October 2026 standard-library
 fixes and the compromised-intermediate blocklist for
 [GO-2026-6809 / CVE-2026-111943](https://pkg.go.dev/vuln/GO-2026-6809).
-Go 1.27.0 through 1.27.2 remain affected despite satisfying the module's
+Go 1.27.0 through 1.27.4 remain affected despite satisfying the module's
 minimum Go version. CI, release packaging, and the isolated qualification
-image use Go 1.26.11. The image also requires Debian's corrected
+image use Go 1.26.12. The image also requires Debian's corrected
 `ca-certificates` package before its HTTPS download, because updating Go
 does not update curl's trust store:
 
@@ -140,4 +140,7 @@ physical app-server acceptance.
 The November 2026 build floor includes the standard-library patch for
 [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859), reported by the required
 symbol-level scan on Go 1.26.10. Go 1.26.11 / 1.27.4 are the patched releases;
-compatibility qualification must use the patched image before publication.
+the December floor also includes the patches for
+[GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051) and
+[GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052). Compatibility
+qualification must use the patched image before publication.
