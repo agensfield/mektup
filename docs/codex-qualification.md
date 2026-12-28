@@ -1,6 +1,6 @@
 # Qualifying a Codex app-server release
 
-Run `scripts/qualify-codex-release.sh 0.179.0` from any checkout with Docker,
+Run `scripts/qualify-codex-release.sh 0.180.0` from any checkout with Docker,
 `curl`, and `jq`. The argument may be any published Codex version with Linux
 release assets, including prereleases. The optional GitHub Actions workflow
 accepts the same version through `workflow_dispatch`; its weekly run selects
@@ -58,10 +58,10 @@ intentionally changed, not to perform the qualification itself.
 
 ## Latest receipt
 
-[Qualification run 50806554273](https://github.com/agensfield/mektup/actions/runs/50806554273)
+[Qualification run 52314464467](https://github.com/agensfield/mektup/actions/runs/52314464467)
 returned `PASS`, `qualified=true`, `checksPassed=true`, `sourceDirty=false`
-for exact Codex 0.179.0 on clean Mektup source `fd8e806dda86d12150d4836b8a2ad8c5a6144080`.
+for exact Codex 0.180.0 on clean Mektup source `305d3a02fbad84ab93dafe569b96cbd16add0a2f`.
 Platform: `linux/x86_64`. Official asset SHA-256:
-`sha256:8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74`.
-Mektup v1.0.22 records this version as tested. Contract and messaging
+`sha256:5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008`.
+Mektup v1.0.23 records this version as tested. Contract and messaging
 behavior are unchanged.
